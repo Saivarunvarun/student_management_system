@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+</head>
+<body>
+    <h2>Welcome, {{ request.user.username }}</h2>
+
+    {% if marks %}
+        <h3>Your Marks:</h3>
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+            {% for m in marks %}
+            <tr>
+                <td>{{ m.subject }}</td>
+                <td>{{ m.marks }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No marks found for your account.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>
